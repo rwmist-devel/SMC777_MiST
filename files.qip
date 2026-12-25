@@ -1,0 +1,20 @@
+# Files common to every board. The paths go through qip_path so they work from
+# the project of each board (boards/<board>/). The PLL, the .sdc and the board
+# macros are in each .qsf.
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) SonySMC777_MiSTer/rtl/smc777_kbd.sv]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) SonySMC777_MiSTer/rtl/smc777_mouse.sv]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) SonySMC777_MiSTer/rtl/smc777_tape.sv]
+set_global_assignment -name VERILOG_FILE [file join $::quartus(qip_path) SonySMC777_MiSTer/rtl/sn76496/sn76496.v]
+set_global_assignment -name SEARCH_PATH [file join $::quartus(qip_path) SonySMC777_MiSTer/rtl]
+set_global_assignment -name QIP_FILE [file join $::quartus(qip_path) T80/T80.qip]
+set_global_assignment -name QIP_FILE [file join $::quartus(qip_path) mist-modules/mist.qip]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) rtl/floppy.sv]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) rtl/smc777.sv]
+set_global_assignment -name VERILOG_FILE [file join $::quartus(qip_path) rtl/mc6845.v]
+set_global_assignment -name VERILOG_FILE [file join $::quartus(qip_path) rtl/dpram.v]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) rtl/memory.sv]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) rtl/smc777_fdc.sv]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) rtl/sd_mux.sv]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) rtl/vga_lines.sv]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) rtl/smc777_mist_top.sv]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) rtl/hdmi_sidi128.sv]

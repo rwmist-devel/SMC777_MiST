@@ -1,0 +1,9 @@
+[submodule "mist-modules"]
+	path = mist-modules
+	url = https://github.com/teiram/mist-modules.git
+[submodule "T80"]
+	path = T80
+	url = https://github.com/teiram/T80.git
+[submodule "SonySMC777_MiSTer"]
+	path = SonySMC777_MiSTer
+	url = https://github.com/MiSTer-devel/SonySMC777_MiSTer.git
