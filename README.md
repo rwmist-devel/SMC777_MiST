@@ -36,9 +36,9 @@ Compiles and meets timing on the four boards (MiST with Quartus 13.1, the others
 
 | | MiST | SiDi | SiDi128 | Poseidon |
 |---|---|---|---|---|
-| Logic elements | 10,195 (41 %) | 10,030 (45 %) | 11,083 (9 %) | 10,101 (7 %) |
+| Logic elements | 10,214 (41 %) | 10,141 (45 %) | 11,166 (9 %) | 10,149 (7 %) |
 | M9K memory blocks | 52 of 66 | 52 of 66 | 59 of 432 | 52 of 720 |
-| Worst setup / hold | 12.57 / 0.14 ns | 11.50 / 0.14 ns | 11.98 / 0.13 ns | 12.00 / 0.12 ns |
+| Worst setup / hold | 12.95 / 0.14 ns | 11.50 / 0.14 ns | 11.65 / 0.09 ns | 12.13 / 0.10 ns |
 
 In simulation the computer starts, asks the drive for a disk, reads its first sectors and runs them, and the picture
 for the monitor and for the HDMI has the right timing. No disk with programs has been tried here. Not tested on the
@@ -95,6 +95,8 @@ The LED lights while a file loads, a disk is read or written, or the tape plays.
 
 ## Changes from the Calypso core
 
+- Safe writes to the SD card (`rtl/user_io_sd.v`): no write goes to a drive without an image, and one that was waiting when
+  you change the disk is not done in the new one.
 - HDMI output on the SiDi128 (`rtl/hdmi_sidi128.sv`, see above), with its own `vga_lines`.
 - `rtl/vga_lines.sv` goes on by itself when the computer gives no lines, and has a version with 480 lines
   for the HDMI.

@@ -36,9 +36,9 @@ Compila y cumple tiempos en las cuatro placas (MiST con Quartus 13.1, las demás
 
 | | MiST | SiDi | SiDi128 | Poseidon |
 |---|---|---|---|---|
-| Elementos lógicos | 10.195 (41 %) | 10.030 (45 %) | 11.083 (9 %) | 10.101 (7 %) |
+| Elementos lógicos | 10.214 (41 %) | 10.141 (45 %) | 11.166 (9 %) | 10.149 (7 %) |
 | Bloques de memoria M9K | 52 de 66 | 52 de 66 | 59 de 432 | 52 de 720 |
-| Peor setup / hold | 12,57 / 0,14 ns | 11,50 / 0,14 ns | 11,98 / 0,13 ns | 12,00 / 0,12 ns |
+| Peor setup / hold | 12,95 / 0,14 ns | 11,50 / 0,14 ns | 11,65 / 0,09 ns | 12,13 / 0,10 ns |
 
 En simulación el ordenador arranca, pide el disco a la unidad, lee sus primeros sectores y los ejecuta, y la imagen
 para el monitor y para el HDMI tiene la temporización correcta. Aquí no se ha probado ningún disco con programas.
@@ -96,6 +96,8 @@ El LED se enciende mientras se carga un fichero, se lee o escribe un disco o sue
 
 ## Cambios respecto al core de Calypso
 
+- Escritura segura en la SD (`rtl/user_io_sd.v`): ninguna escritura va a una unidad sin imagen, y la que esté esperando al
+  cambiar de disco no se hace en el nuevo.
 - Salida HDMI en la SiDi128 (`rtl/hdmi_sidi128.sv`, ver arriba), con su propio `vga_lines`.
 - `rtl/vga_lines.sv` sigue por su cuenta cuando el ordenador no da líneas, y tiene una versión de 480 líneas para
   el HDMI.

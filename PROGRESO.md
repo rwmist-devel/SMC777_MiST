@@ -33,3 +33,17 @@ mist-binaries ni en SiDi-FPGA (mirado el 25/12).
 
 ## Pendiente
 - Pruebas en placa.
+
+## 31/12/2026: escrituras en la SD
+- rtl/user_io_sd.v (el de SharpMZ800_MiST): fija la imagen y el bloque 3 relojes antes de dar la orden al ARM, convierte en
+  lectura una escritura a una unidad sin fichero (el firmware escribiría en la propia tarjeta si es la 0) y anula la que
+  esté esperando si cambia el disco.
+- floppy.sv (el de SharpMZ800_MiST): si se cambia el disco en mitad de una escritura, el resto no va al nuevo.
+- Simulado con un D88 en blanco: lee los mismos 12 bloques y la imagen es idéntica a la de antes.
+- Compilación (31/12, Quartus 17.0.2; MiST con 13.1.4):
+
+| | MiST | SiDi | SiDi128 | Poseidon |
+|---|---|---|---|---|
+| Elementos lógicos | 10.214 (41 %) | 10.141 (45 %) | 11.166 (9 %) | 10.149 (7 %) |
+| Bloques de memoria M9K | 52 de 66 | 52 de 66 | 59 de 432 | 52 de 720 |
+| Peor setup / hold | 12,95 / 0,14 ns | 11,50 / 0,14 ns | 11,65 / 0,09 ns | 12,13 / 0,10 ns |
