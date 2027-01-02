@@ -36,9 +36,9 @@ Compiles and meets timing on the four boards (MiST with Quartus 13.1, the others
 
 | | MiST | SiDi | SiDi128 | Poseidon |
 |---|---|---|---|---|
-| Logic elements | 10,214 (41 %) | 10,141 (45 %) | 11,166 (9 %) | 10,149 (7 %) |
+| Logic elements | 10,268 (42 %) | 10,130 (45 %) | 11,125 (9 %) | 10,164 (7 %) |
 | M9K memory blocks | 52 of 66 | 52 of 66 | 59 of 432 | 52 of 720 |
-| Worst setup / hold | 12.95 / 0.14 ns | 11.50 / 0.14 ns | 11.65 / 0.09 ns | 12.13 / 0.10 ns |
+| Worst setup / hold | 12.88 / 0.14 ns | 11.50 / 0.13 ns | 12.26 / 0.12 ns | 12.83 / 0.11 ns |
 
 In simulation the computer starts, asks the drive for a disk, reads its first sectors and runs them, and the picture
 for the monitor and for the HDMI has the right timing. No disk with programs has been tried here. Not tested on the

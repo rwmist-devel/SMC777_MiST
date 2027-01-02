@@ -36,9 +36,9 @@ Compila y cumple tiempos en las cuatro placas (MiST con Quartus 13.1, las demás
 
 | | MiST | SiDi | SiDi128 | Poseidon |
 |---|---|---|---|---|
-| Elementos lógicos | 10.214 (41 %) | 10.141 (45 %) | 11.166 (9 %) | 10.149 (7 %) |
+| Elementos lógicos | 10.268 (42 %) | 10.130 (45 %) | 11.125 (9 %) | 10.164 (7 %) |
 | Bloques de memoria M9K | 52 de 66 | 52 de 66 | 59 de 432 | 52 de 720 |
-| Peor setup / hold | 12,95 / 0,14 ns | 11,50 / 0,14 ns | 11,65 / 0,09 ns | 12,13 / 0,10 ns |
+| Peor setup / hold | 12,88 / 0,14 ns | 11,50 / 0,13 ns | 12,26 / 0,12 ns | 12,83 / 0,11 ns |
 
 En simulación el ordenador arranca, pide el disco a la unidad, lee sus primeros sectores y los ejecuta, y la imagen
 para el monitor y para el HDMI tiene la temporización correcta. Aquí no se ha probado ningún disco con programas.

@@ -47,3 +47,16 @@ mist-binaries ni en SiDi-FPGA (mirado el 25/12).
 | Elementos lógicos | 10.214 (41 %) | 10.141 (45 %) | 11.166 (9 %) | 10.149 (7 %) |
 | Bloques de memoria M9K | 52 de 66 | 52 de 66 | 59 de 432 | 52 de 720 |
 | Peor setup / hold | 12,95 / 0,14 ns | 11,50 / 0,14 ns | 11,65 / 0,09 ns | 12,13 / 0,10 ns |
+
+## 2/1/2027: user_io_sd.v, montaje justo antes de la escritura
+- `rtl/user_io_sd.v` pasa a ser el mismo que el de los demás cores (QX10_MiST, 1/1/2027): anula también una escritura pedida
+  en los tres relojes que siguen al montaje de otro disco, antes de que el core pueda saberlo. Es un caso muy improbable.
+- Sin prueba propia de la SD en este repositorio: el módulo está probado en los demás cores (`sim/sd/` de QX10_MiST).
+
+- Compilación (2/1/2027, Quartus 17.0.2; MiST con 13.1.4):
+
+| | MiST | SiDi | SiDi128 | Poseidon |
+|---|---|---|---|---|
+| Elementos lógicos | 10.268 (42 %) | 10.130 (45 %) | 11.125 (9 %) | 10.164 (7 %) |
+| Bloques de memoria M9K | 52 de 66 | 52 de 66 | 59 de 432 | 52 de 720 |
+| Peor setup / hold | 12,88 / 0,14 ns | 11,50 / 0,13 ns | 12,26 / 0,12 ns | 12,83 / 0,11 ns |
